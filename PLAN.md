@@ -52,6 +52,7 @@ APK Android (Kotlin)                            PC (Linux)
 | 5 ✅ | Xác nhận lệnh nguy hiểm bằng câu "đồng ý" | Lệnh xoá phải được user đồng ý (sửa file không hỏi, user muốn trao quyền rộng) |
 | 7 ✅ | Đáp lại một câu ngay khi nghe xong, giao diện đen + `#008080`, logo mới (app 0.3) | Giao việc xong nghe được câu đáp rồi mới làm |
 | 8 ✅ | Đóng gói Docker | `docker compose up -d` rồi điện thoại gọi được qua container |
+| 9 ✅ | Nút bật/tắt Jarvis trên PC, không cần terminal (`pc/`) | Bấm nút là điện thoại gọi được |
 | 6 (sau) | Nghe khi app chạy nền hoặc tắt màn hình, widget, trả lời dạng stream | Tuỳ chọn |
 
 ## Môi trường (cập nhật 17/12/2026 – bước 0 ĐÃ XONG)
@@ -119,6 +120,12 @@ APK Android (Kotlin)                            PC (Linux)
   ```
 - Không muốn dùng Docker thì `docker compose down` rồi chạy `./jarvis-server` như cũ.
 - Đã thử với Claude thật ở cổng phụ: hỏi đáp, sai token, PC chưa chạy, huỷ giữa chừng. Cần Docker Desktop, vì `host.docker.internal` phải tới được localhost của PC.
+
+### Kết quả bước 9 (17/12/2026)
+- Cài nút: `./pc/install.sh` (gỡ: `./pc/install.sh --remove`). Bấm Super, gõ "Jarvis": bấm một lần là bật, bấm lần nữa là tắt.
+- Nút bật phần điều khiển PC (dịch vụ systemd của user, `jarvis.service`), giữ máy không tự khoá, và bật container nếu nó chưa chạy. Không tự chạy khi đăng nhập.
+- Tắt giữa chừng thì việc đang làm dừng hẳn, ứng dụng Jarvis đã mở vẫn còn. Xem log: `journalctl --user -u jarvis.service`.
+- Sửa code server thì chạy lại `./pc/install.sh` rồi tắt và bật nút.
 
 ## Rủi ro / cần kiểm tra
 - `claude -p` mất vài giây đến vài chục giây mỗi câu, nên app cần báo "đang xử lý" và câu trả lời phải ngắn.

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"flag"
 	"log"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -61,21 +62,22 @@ func runGateway(upstream string) {
 
 // serve chạy tới khi nhận tín hiệu dừng.
 func serve(addr string, h http.Handler, writeTimeout time.Duration) {
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
 	srv := &http.Server{
 		Addr:              addr,
+		BaseContext:       func(net.Listener) context.Context { return ctx }, // tắt server thì huỷ luôn việc đang làm
 		Handler:           h,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      writeTimeout,
 	}
 
-	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
-	defer stop()
 	done := make(chan struct{})
 	go func() {
 		defer close(done)
 		<-ctx.Done()
-		sctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		sctx, cancel := context.WithTimeout(context.Background(), 8*time.Second) // Claude có 5 giây để dừng
 		defer cancel()
 		if srv.Shutdown(sctx) != nil {
 			srv.Close()

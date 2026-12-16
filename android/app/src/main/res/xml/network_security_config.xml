@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chỉ cho HTTP thường tới PC, vì Tailscale đã mã hoá đường truyền. Đổi IP của PC thì sửa ở đây. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">100.122.35.36</domain>
+    </domain-config>
+</network-security-config>

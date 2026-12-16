@@ -1,0 +1,14 @@
+# Container chỉ là cổng vào. Phần chạy Claude và điều khiển màn hình phải chạy trên PC:
+#   cd server && gnome-session-inhibit --inhibit idle ./jarvis-server -listen 127.0.0.1:8788
+services:
+  jarvis:
+    build: ./server
+    image: jarvis-gateway
+    command: ["-gateway", "${JARVIS_UPSTREAM:-http://host.docker.internal:8788}"]
+    env_file: ./server/.env
+    ports:
+      - "${JARVIS_BIND:-100.122.35.36:8787}:8787" # chỉ mở trên IP Tailscale của PC
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

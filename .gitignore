@@ -1,0 +1,21 @@
+# Bí mật
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+
+# Build
+/server/jarvis-server
+/android/**/build/
+/android/.gradle/
+/android/local.properties
+*.apk
+
+# IDE
+.idea/
+*.iml
+
+# Ghi chú riêng
+/LOCAL.md
